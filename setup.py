@@ -1,24 +1,19 @@
+from pathlib import Path
 from setuptools import setup, find_packages
 
-with open('README.md', encoding='utf-8') as readme_file:
-    README = readme_file.read()
+README = (Path(__file__).parent / "README.md").read_text(encoding="utf-8")
 
-setup_args = dict(
-    name='simple_image_download',
-    version='0.4',
-    description='Downloads raw page from google images and searches for images that can be downloaded',
+setup(
+    name="simple_image_download",
+    version="0.5.1",
+    description="Search and download images by topic",
     long_description=README,
-	long_description_content_type='text/markdown',
-    license='MIT',
-    packages=find_packages(),
-    author='Jakub Dobies',
-    author_email='kuba.dobies@onet.pl',
-    keywords=['google images', 'image downloader'],
-    url='https://github.com/RiddlerQ/simple_image_download',
-    download_url='https://pypi.org/project/simple_image_download/'
+    long_description_content_type="text/markdown",
+    license="MIT",
+    packages=find_packages(exclude=("tests",)),
+    python_requires=">=3.8",
+    install_requires=["requests>=2.28"],
+    author="Jakub Dobies and contributors",
+    url="https://github.com/Mikalaise/simple_image_download",
+    keywords=["image search", "image downloader", "education"],
 )
-
-install_requires = ['requests','python-magic-bin==0.4.14','progressbar']
-
-if __name__ == '__main__':
-    setup(**setup_args, install_requires=install_requires)
